@@ -30,6 +30,16 @@ print (d.items())
 
 
 
+l = [1,2,3]
+print(l)
+print(id(l))
 
+l = [3,2,1]
+print(l)
+print(id(l))
+
+l[0] = 4
+print(l)
+print(id(l))
 
 
