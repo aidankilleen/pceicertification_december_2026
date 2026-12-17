@@ -13,7 +13,7 @@
 |---|---|---|---|
 | **Machine Learning (ML)** | Learns patterns from data instead of following hand-written rules | Tables of numbers or categories → predictions, classes, groups | Fraud detection, price prediction, customer segmentation |
 | **Deep Learning (DL)** | A kind of ML that uses neural networks with many layers | Raw images, audio, text → rich predictions | Face unlock, speech recognition, translation |
-| **Natural Language Processing (NLP)** | Understanding and producing human language | Text or speech → meaning, labels, new text | Chatbots, sentiment analysis, summarisation, translation |
+| **Natural Language Processing (NLP)** | In computer programming, NLP is a branch of Artificial Intelligence (AI) that enables computers to understand, interpret, manipulate and generate human language. | Text or speech → meaning, labels, new text | Chatbots, sentiment analysis, summarisation, translation |
 | **Computer Vision (CV)** | Extracting meaning from images and video | Pixels → labels, boxes, masks | Medical imaging, number-plate recognition, self-driving perception |
 | **Robotics** | Machines that sense and act in the physical world | Sensor data → physical movement | Warehouse robots, robot vacuums, surgical robots |
 
