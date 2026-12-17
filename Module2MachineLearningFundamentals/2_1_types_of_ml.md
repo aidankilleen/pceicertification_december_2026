@@ -5,6 +5,8 @@
 - `2_1a_supervised_learning.py`: learning from labeled fruit data
 - `2_1b_unsupervised_learning.py`: grouping customers without labels
 - `2_1c_reinforcement_learning.py`: a robot learning from rewards
+- `2_1c_extra1_grid_world.py`: the same robot on a 2-D warehouse floor, animated
+- `2_1c_extra2_moved_charger.py`: move the charger and the same robot fails - what it did not learn
 - `2_1d_match_task_to_learning_type.py`: choosing the right type for a task
 
 **Syllabus keywords:** supervised learning, unsupervised learning, reinforcement learning, classification, clustering, agent, reward, environment
@@ -49,6 +51,24 @@ There are **no labels**. The algorithm groups similar items together, or finds u
 
 In early episodes the robot wanders randomly (exploration), and in episode 2 it gives up after 50 steps. By episode 10 it reaches the charger in the minimum 5 steps every time. **Nobody told it the answer.** It discovered the answer from rewards.
 
+### Watching it learn on a 2-D grid (`2_1c_extra1`)
+
+`2_1c_extra1_grid_world.py` is the same algorithm in a bigger environment, drawn on screen so the class can watch the learning happen. The robot is on a 5 x 9 warehouse floor with shelving it cannot drive through, a puddle it can, and a charger in the far corner.
+
+| Component | In `2_1c_extra1` |
+|---|---|
+| **State** | The square the robot is on (row, column) |
+| **Actions** | Up, down, left, right - four instead of two |
+| **Reward** | +20 at the charger, -1 for every move, -10 for the puddle |
+| **Policy** | An arrow on every square saying which way to go |
+
+The floor is redrawn in place, one frame per move. Episode 1 is a random stumble that gives up after 80 moves with a reward of -116. By episode 100 the robot drives straight to the charger in 12 moves for a reward of +9 - and 12 is the shortest route there is.
+
+The puddle is the interesting part. There is a 12-move route **through** the puddle and a 12-move route **around** it: the same length, so only the reward can tell them apart. The -10 is enough, and the robot learns to go round. **Change the reward and you change the behaviour** - designing the reward is the hard part of real reinforcement learning.
+
+The script also prints the learned **value** of every square. The numbers rise steadily towards the charger, which is the robot's map of "how good is it to be standing here" - a map it built purely out of rewards.
+
+
 ## Matching tasks to types (2.1.B, 2.1.C)
 
 | Clue in the question | Learning type |
@@ -68,6 +88,7 @@ Real-world examples:
 1. In `2_1a`, add a heavy, bumpy "grapefruit" (300 g, smoothness 2) to the training data. What does the model need before it can predict grapefruit?
 2. In `2_1b`, add a customer `"Ivy": (6, 50)`. Which group does Ivy join?
 3. In `2_1c`, change the step penalty from `-1` to `0`. Does the robot still learn the *shortest* route? Why?
+4. In `2_1c_extra1`, set `PUDDLE_REWARD` to `-1`. Which route does the robot pick now, and why did it change?
 
 ## Exam tips
 
