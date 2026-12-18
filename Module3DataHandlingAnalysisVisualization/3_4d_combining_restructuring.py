@@ -37,6 +37,8 @@ def flatten(record, prefix=""):
 if __name__ == "__main__":
     df = pd.read_csv(STUDENTS)
 
+    print (df.tail())
+    
     print("1. MERGE - join two tables on a shared key")
     print("=" * 70)
     tutors = pd.DataFrame({
@@ -46,6 +48,7 @@ if __name__ == "__main__":
     })
     print(tutors.to_string(index=False))
     merged = df.merge(tutors, on="subject", how="left")
+    print (merged.tail())
     print("\ndf.merge(tutors, on='subject', how='left'):")
     print(merged.head(4).to_string(index=False))
     print("\n  how='left'  keep every row on the left, fill blanks with NaN")

@@ -67,3 +67,4 @@ if __name__ == "__main__":
     print("  pandas       - tables, more than a few hundred rows, real analysis")
     print("  plain Python - tiny data, no dependencies allowed, or when the")
     print("                 exam says 'without frameworks' (Module 2, objective 2.4)")
+

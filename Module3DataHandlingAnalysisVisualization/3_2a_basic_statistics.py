@@ -38,6 +38,30 @@ def median_by_hand(values):
 
 
 if __name__ == "__main__":
+
+    numbers = [5, 3, 4, 2, 1, 6, 7, 3]
+    print (numbers)
+
+    numbers.sort()  # in place sort of the list
+
+    print (numbers)
+
+    names = ['zoe', 'alice', 'carol', 'bob', 'dan']
+    print (names)
+
+    sorted_names = sorted(names)
+
+    print (names)
+    print (sorted_names)
+
+
+
+
+
+
+
+
+
     scores = load_scores(STUDENTS, subject="Maths")
     print("Maths scores:", sorted(scores))
     print("=" * 60)

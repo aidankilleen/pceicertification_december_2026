@@ -61,6 +61,15 @@ if __name__ == "__main__":
     print("  Use & and |, and bracket every comparison. Python's `and`")
     print("  wants one True/False, but a Series holds twenty of them.")
 
+    #if a and b:
+    #    pass
+
+    #if a & b:
+    #    pass
+
+
+
+
     print("\nThe same job in plain Python, for comparison")
     print("-" * 66)
     rows = df.to_dict("records")

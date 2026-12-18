@@ -17,11 +17,21 @@ HERE = Path(__file__).parent
 STUDENTS = HERE / "data" / "students.csv"
 OUTPUT = HERE / "output"
 
+d = "c:\\program files\\myfile.txt"
+
+d = "/home/aidan/myfile.txt"
+
+
+
+
 
 def read_rows_as_lists(path):
     """csv.reader: every row is a list of strings, including the header."""
     with open(path, newline="", encoding="utf-8") as f:
         return list(csv.reader(f))
+
+    csv.
+    
 
 
 def read_rows_as_dicts(path):
@@ -37,6 +47,8 @@ def write_rows_as_dicts(path, rows, fieldnames):
         writer = csv.DictWriter(f, fieldnames=fieldnames)
         writer.writeheader()
         writer.writerows(rows)
+    
+    # with will automatically close the file
 
 
 if __name__ == "__main__":

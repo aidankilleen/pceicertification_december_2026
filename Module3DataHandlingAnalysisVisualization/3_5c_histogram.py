@@ -39,7 +39,7 @@ if __name__ == "__main__":
 
     fig, axes = plt.subplots(2, 2, figsize=(12, 7))
     for ax, (title, values, note) in zip(axes.flat, panels):
-        ax.hist(values, bins=30, color="#4C72B0", edgecolor="white")
+        ax.hist(values, bins=60, color="#4C72B0", edgecolor="white")
         ax.set_title(title)
         ax.set_xlabel("Value")
         ax.set_ylabel("Count")
