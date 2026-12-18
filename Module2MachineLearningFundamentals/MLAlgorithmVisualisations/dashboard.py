@@ -1,7 +1,7 @@
 """
 Launcher for the PCEI visualisation set.
 
-A small desktop window that lists the five visualisers, the datasets that go
+A small desktop window that lists the seven visualisers, the datasets that go
 with each one, and the options each one takes - then launches it. Every run
 goes out as its own process, so you can leave one animation playing and start
 another beside it.
@@ -167,11 +167,60 @@ VISUALISERS: list[Viz] = [
             COMMON_LOOP,
         ],
     ),
+    Viz(
+        key="knn",
+        title="6.  k-nearest neighbours",
+        script="knn_viz.py",
+        blurb=("No training at all. Each point is classified by measuring "
+               "distances to every stored row and letting the k nearest vote."),
+        data_glob="data/knn/*.csv",
+        options=[
+            Option("--k", "Neighbours voting", "int", 5,
+                   hint="1 memorises, 25 over-smooths"),
+            Option("--metric", "Distance", "choice", "euclidean",
+                   ("euclidean", "manhattan")),
+            Option("--scale", "Standardise features", "choice", "on",
+                   ("on", "off"),
+                   hint="off wrecks n04 - big units swamp small ones"),
+            Option("--test-frac", "Test share", "float", 0.25),
+            Option("--points", "Points to animate", "int", 0,
+                   hint="0 does all of them; 12 keeps a GIF short"),
+            Option("--k-max", "Largest k on the curve", "int", 25),
+            Option("--seed", "Seed", "int", 0),
+            Option("--interval", "ms per point", "int", 700),
+            COMMON_LOOP,
+        ],
+        extra={
+            "n03_noisy_overlap.csv": ["--k", "1"],
+            "n04_different_scales.csv": ["--scale", "off"],
+            "n05_imbalanced.csv": ["--k", "15"],
+        },
+    ),
+    Viz(
+        key="bayes",
+        title="7.  Naive Bayes",
+        script="naive_bayes_viz.py",
+        blurb=("Probability rather than geometry: a bell curve per class per "
+               "feature, multiplied together and normalised."),
+        data_glob="data/bayes/*.csv",
+        options=[
+            Option("--equal-priors", "Force equal priors", "flag", False,
+                   hint="on b04 this throws away what the prior knew"),
+            Option("--test-frac", "Test share", "float", 0.25),
+            Option("--points", "Points to animate", "int", 0,
+                   hint="0 does all of them; 12 keeps a GIF short"),
+            Option("--smoothing", "Variance floor", "float", 1e-9),
+            Option("--seed", "Seed", "int", 0),
+            Option("--interval", "ms per point", "int", 700),
+            COMMON_LOOP,
+        ],
+    ),
 ]
 
 GENERATORS = ["make_datasets.py", "make_multi_datasets.py",
               "make_logistic_datasets.py", "make_cluster_datasets.py",
-              "make_tree_datasets.py"]
+              "make_tree_datasets.py", "make_knn_datasets.py",
+              "make_bayes_datasets.py"]
 
 # What each dataset is good for showing, taken from the README.
 DATASET_NOTES = {
@@ -231,6 +280,35 @@ DATASET_NOTES = {
     "t06_noisy_overlap.csv": "The overfitting demonstration. Grow it deep.",
     "t07_imbalanced.csv": "One rare class in a corner.",
     "t08_four_features.csv": "Four features, two of them pure noise.",
+    # k-nearest neighbours
+    "n01_two_blobs.csv": "Every neighbourhood is unanimous, so k barely matters.",
+    "n02_two_moons.csv": "Crescents, handled perfectly - 100%, no boundary needed.",
+    "n03_noisy_overlap.csv":
+        "The overfitting demo. Try k = 1, then raise it and watch it smooth.",
+    "n04_different_scales.csv":
+        "Euros against years. Turn scaling off: 82.7% falls to 68.0%.",
+    "n05_imbalanced.csv":
+        "At k = 15 it finds none of the rare class and barely loses accuracy.",
+    "n06_xor.csv": "XOR, solved effortlessly - the shape that stumped the tree.",
+    "n07_three_classes.csv": "Three-way votes, and ties to break near the middle.",
+    "n08_four_features.csv":
+        "Two noise columns go straight into the distance; k-NN cannot ignore them.",
+    # Naive Bayes
+    "b01_two_gaussians.csv":
+        "The textbook case - the independence assumption is genuinely true.",
+    "b02_correlated.csv":
+        "The assumption is false and it classifies well anyway. The big one.",
+    "b03_different_spread.csv":
+        "Same centres, different spreads - likelihood, not distance, decides.",
+    "b04_imbalanced.csv":
+        "A 93/7 prior doing real work. Compare with --equal-priors.",
+    "b05_overlapping.csv":
+        "Posteriors near 0.5: the model correctly reporting that it is unsure.",
+    "b06_three_classes.csv": "Three classes, and a winner sometimes under half.",
+    "b07_useless_feature.csv":
+        "One feature's two bell curves coincide, so it contributes nothing.",
+    "b08_three_features.csv":
+        "Three features - no boundary to draw, so judge the posteriors.",
 }
 
 
@@ -372,6 +450,52 @@ DEMOS: list[Demo] = [
     Demo("Noise features ignored", "tree", "t08_four_features.csv", [],
          "Two of the four columns are pure noise. Both finish on exactly 0.0% "
          "importance - never chosen, not once."),
+    # ---- k-nearest neighbours ------------------------------------------
+    Demo("A model with no training step", "knn", "n01_two_blobs.csv",
+         ["--points", "14"],
+         "Nothing is fitted. The circle grows until it has caught k = 5 "
+         "stored rows, and those five vote. That is the entire algorithm."),
+    Demo("Scaling decides the answer", "knn", "n04_different_scales.csv",
+         ["--scale", "off", "--points", "14"],
+         "Income in tens of thousands against age in years. Unscaled, distance "
+         "is almost pure income and accuracy falls from 82.7% to 68.0% - the "
+         "age column has effectively stopped existing."),
+    Demo("k = 1 memorises the noise", "knn", "n03_noisy_overlap.csv",
+         ["--k", "1", "--points", "14"],
+         "With one neighbour the boundary breaks into islands around single "
+         "mislabelled points. Raising k smooths them away; the curve on the "
+         "right shows 24 scoring best."),
+    Demo("The minority loses the vote", "knn", "n05_imbalanced.csv",
+         ["--k", "15", "--points", "14"],
+         "At k = 15 the model finds NONE of the 10 rare test rows, and "
+         "accuracy only slips from 88.2% to 86.8%. A whole class can vanish "
+         "without the headline number noticing."),
+    Demo("XOR, no trouble at all", "knn", "n06_xor.csv",
+         ["--points", "14"],
+         "The tree needed coaxing through this and gave up entirely at "
+         "--min-gain 0.02. k-NN scores 100% without noticing there was a "
+         "problem: locally, every neighbourhood has an obvious answer."),
+    # ---- Naive Bayes ----------------------------------------------------
+    Demo("Prior times likelihood", "bayes", "b01_two_gaussians.csv",
+         ["--points", "14"],
+         "Read the point off each feature's bell curves, multiply those "
+         "numbers by the prior, normalise. The arithmetic is printed under "
+         "the posterior bars as it happens."),
+    Demo("Naive, wrong, and still right", "bayes", "b02_correlated.csv",
+         ["--points", "14"],
+         "Inside each class the features are strongly correlated, so the "
+         "independence assumption is simply false - look at the axis-aligned "
+         "ellipses against the tilted data. It still scores 84.3%."),
+    Demo("A feature that says nothing", "bayes", "b07_useless_feature.csv",
+         ["--points", "14"],
+         "The second feature's two bell curves sit on top of each other. Its "
+         "likelihood ratio is 1 whatever the value, and multiplying by 1 "
+         "changes nothing."),
+    Demo("What the prior is worth", "bayes", "b04_imbalanced.csv",
+         ["--equal-priors", "--points", "14"],
+         "Class 1 is 7% of the data. Forcing the priors level throws that "
+         "knowledge away: false positives go from 2 to 9 and accuracy drops "
+         "from 97.3% to 88.0%."),
 ]
 
 
@@ -422,7 +546,7 @@ class Dashboard(tk.Tk):
         body.columnconfigure(2, weight=0, minsize=290)
         body.rowconfigure(0, weight=1)
 
-        # Left: the five visualisers
+        # Left: the seven visualisers
         left = ttk.LabelFrame(body, text="Visualiser", padding=8)
         left.grid(row=0, column=0, sticky="nsew", padx=(0, 8))
         self.viz_list = tk.Listbox(left, height=6, exportselection=False,
