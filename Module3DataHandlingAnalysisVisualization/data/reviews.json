@@ -1,0 +1,89 @@
+{
+  "shop": "Claddagh Supplies",
+  "year": 2026,
+  "reviews": [
+    {
+      "id": 101,
+      "customer": {
+        "name": "Aoife Byrne",
+        "county": "Galway",
+        "member_since": 2021
+      },
+      "rating": 5,
+      "text": "Arrived next day and the quality is great.",
+      "tags": [
+        "delivery",
+        "quality"
+      ]
+    },
+    {
+      "id": 102,
+      "customer": {
+        "name": "Cian Murphy",
+        "county": "Dublin",
+        "member_since": 2019
+      },
+      "rating": 2,
+      "text": "Late delivery and the box was damaged.",
+      "tags": [
+        "delivery",
+        "packaging"
+      ]
+    },
+    {
+      "id": 103,
+      "customer": {
+        "name": "Niamh Kelly",
+        "county": "Cork",
+        "member_since": 2023
+      },
+      "rating": 4,
+      "text": "Good value, though the sizing runs small.",
+      "tags": [
+        "value",
+        "sizing"
+      ]
+    },
+    {
+      "id": 104,
+      "customer": {
+        "name": "Darragh O'Neill",
+        "county": "Galway",
+        "member_since": 2020
+      },
+      "rating": 1,
+      "text": "Not what I ordered. Support was slow to reply.",
+      "tags": [
+        "support",
+        "accuracy"
+      ]
+    },
+    {
+      "id": 105,
+      "customer": {
+        "name": "Saoirse Walsh",
+        "county": "Mayo",
+        "member_since": 2022
+      },
+      "rating": 5,
+      "text": "Excellent service, very happy with the quality.",
+      "tags": [
+        "support",
+        "quality"
+      ]
+    },
+    {
+      "id": 106,
+      "customer": {
+        "name": "Oisin Doyle",
+        "county": "Dublin",
+        "member_since": 2018
+      },
+      "rating": 3,
+      "text": "Fine, but the delivery took a week.",
+      "tags": [
+        "delivery"
+      ]
+    }
+  ]
+}
